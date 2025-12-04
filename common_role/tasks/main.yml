@@ -1,0 +1,29 @@
+---
+- name: Update apt cache (Debian/Ubuntu)
+  apt:
+    update_cache: yes
+  when: ansible_os_family == "Debian"
+
+- name: Install base packages
+  apt:
+    name: "{{ common_base_packages }}"
+    state: present
+  when: ansible_os_family == "Debian"
+
+- name: Ensure app group exists
+  group:
+    name: "{{ app_group | default('appuser') }}"
+    state: present
+
+- name: Ensure app user exists
+  user:
+    name: "{{ app_user | default('appuser') }}"
+    group: "{{ app_group | default('appuser') }}"
+    shell: /bin/bash
+    create_home: yes
+    state: present
+
+- name: Set timezone (if defined)
+  timezone:
+    name: "{{ common_timezone }}"
+  when: common_timezone is defined

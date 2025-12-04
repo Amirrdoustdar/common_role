@@ -1,0 +1,10 @@
+---
+common_base_packages:
+  - curl
+  - git
+  - htop
+  - vim
+  - ca-certificates
+
+
+# common_timezone: "Etc/UTC"
